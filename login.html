@@ -122,7 +122,11 @@
         async function login(e) {
             e.preventDefault();
 
-            const returnUrl = document.referrer ? document.referrer : "blogs.html";
+            let returnUrl = document.referrer || "blogs.html";
+            if (returnUrl.includes("register.html") || returnUrl.includes("login.html")) {
+                returnUrl = "blogs.html";
+            }
+            // const returnUrl = document.referrer ? document.referrer : "blogs.html";
 
             const email = document.querySelector('#email').value;
             const password = document.querySelector('#password').value;
